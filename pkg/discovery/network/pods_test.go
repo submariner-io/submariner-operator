@@ -77,6 +77,7 @@ const (
 	testComponent4 = "test-component4"
 	testComponent5 = "test-component5"
 	testComponent6 = "test-component6"
+	testComponent7 = "test-component7"
 )
 
 var _ = Describe("findPodCommandParameter", func() {
@@ -92,6 +93,7 @@ var _ = Describe("findPodCommandParameter", func() {
 			fakePodWithArg(testComponent4, nil, []string{testParameter1 + "=" + testValue1}),
 			fakePodWithName(testComponent5, testComponent5, []string{"component1", testParameter1, testValue1}, nil),
 			fakePodWithName(testComponent6, testComponent6, []string{"component1", testParameter1}, nil),
+			fakePodWithArg(testComponent7, nil, []string{testParameter1, "--v=2"}),
 		).Build()
 	})
 
@@ -146,6 +148,13 @@ var _ = Describe("findPodCommandParameter", func() {
 	When("A pod is found, and the parameter has no value", func() {
 		It("Should return an empty string", func(ctx SpecContext) {
 			param, err := network.FindPodCommandParameter(ctx, client, componentLabel(testComponent6), testParameter1)
+			Expect(err).ToNot(HaveOccurred())
+			Expect(param).To(BeEmpty())
+		})
+	})
+	When("A pod is found, and the parameter is followed by another option", func() {
+		It("Should return an empty string", func(ctx SpecContext) {
+			param, err := network.FindPodCommandParameter(ctx, client, componentLabel(testComponent7), testParameter1)
 			Expect(err).ToNot(HaveOccurred())
 			Expect(param).To(BeEmpty())
 		})
