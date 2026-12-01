@@ -42,7 +42,8 @@ func FindPodCommandParameter(ctx context.Context, client controllerClient.Client
 		for j, arg := range args {
 			// Handle the "--param value" form.
 			if arg == parameter {
-				if j+1 < len(args) {
+				// The next argument is the value unless it is another option.
+				if j+1 < len(args) && !strings.HasPrefix(args[j+1], "-") {
 					return args[j+1], nil
 				}
 
