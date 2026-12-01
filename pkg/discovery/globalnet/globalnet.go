@@ -196,6 +196,8 @@ func ValidateExistingGlobalNetworks(ctx context.Context, client controllerClient
 func AllocateAndUpdateGlobalCIDRConfigMap(ctx context.Context, brokerAdminClient controllerClient.Client, brokerNamespace string,
 	netconfig *Config, status reporter.Interface,
 ) error {
+	userGlobalCIDR := netconfig.GlobalCIDR
+
 	retryErr := retry.RetryOnConflict(retry.DefaultRetry, func() error {
 		status.Start("Retrieving Globalnet information from the Broker")
 		defer status.End()
@@ -228,6 +230,8 @@ func AllocateAndUpdateGlobalCIDRConfigMap(ctx context.Context, brokerAdminClient
 				err = updateConfigMap(ctx, brokerAdminClient, globalnetConfigMap, newClusterInfo)
 				if apierrors.IsConflict(err) {
 					status.Warning("Conflict occurred updating the Globalnet ConfigMap - retrying")
+					// Conflict with allocation, retry with user given CIDR to try reallocation
+					netconfig.GlobalCIDR = userGlobalCIDR
 				} else {
 					return status.Error(err, "error updating the Globalnet ConfigMap")
 				}
