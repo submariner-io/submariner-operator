@@ -28,7 +28,8 @@ import (
 )
 
 const (
-	testFlannelPodCIDR = "10.0.0.0/8"
+	testFlannelPodCIDR     = "10.0.0.0/8"
+	testFlannelIPv6PodCIDR = "fd00:10:244::/56"
 )
 
 var _ = Describe("Flannel Network", func() {
@@ -38,6 +39,28 @@ var _ = Describe("Flannel Network", func() {
 			Expect(clusterNet.NetworkPlugin).To(Equal(cni.Flannel))
 			Expect(clusterNet.PodCIDRs).To(Equal([]string{testFlannelPodCIDR}))
 			Expect(clusterNet.ServiceCIDRs).To(Equal([]string{testServiceCIDR}))
+		})
+	})
+
+	When("the flannel ConfigMap is dual-stack", func() {
+		It("should return both pod CIDRs", func(ctx SpecContext) {
+			cm := flannelCfgMapWithNetConf(`{"Network": "` + testFlannelPodCIDR + `", "EnableIPv6": true, "IPv6Network": "` +
+				testFlannelIPv6PodCIDR + `"}`)
+
+			clusterNet := testDiscoverNetworkSuccess(ctx, &flannelDaemonSet, cm, newServiceCIDR(testServiceCIDR))
+			Expect(clusterNet.NetworkPlugin).To(Equal(cni.Flannel))
+			Expect(clusterNet.PodCIDRs).To(Equal([]string{testFlannelPodCIDR, testFlannelIPv6PodCIDR}))
+		})
+	})
+
+	When("the flannel ConfigMap is IPv6-only", func() {
+		It("should return only the IPv6 pod CIDR", func(ctx SpecContext) {
+			cm := flannelCfgMapWithNetConf(`{"EnableIPv4": false, "EnableIPv6": true, "IPv6Network": "` +
+				testFlannelIPv6PodCIDR + `"}`)
+
+			clusterNet := testDiscoverNetworkSuccess(ctx, &flannelDaemonSet, cm, newServiceCIDR(testServiceCIDR))
+			Expect(clusterNet.NetworkPlugin).To(Equal(cni.Flannel))
+			Expect(clusterNet.PodCIDRs).To(Equal([]string{testFlannelIPv6PodCIDR}))
 		})
 	})
 
@@ -125,4 +148,11 @@ var flannelCfgMap = corev1.ConfigMap{
 			}
 		}`,
 	},
+}
+
+func flannelCfgMapWithNetConf(netConf string) *corev1.ConfigMap {
+	cm := flannelCfgMap.DeepCopy()
+	cm.Data = map[string]string{"net-conf.json": netConf}
+
+	return cm
 }

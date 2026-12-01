@@ -76,7 +76,7 @@ func discoverFlannelNetwork(ctx context.Context, client controllerClient.Client)
 //nolint:nilnil // Intentional as the purpose is to discover.
 func extractCIDRsFromFlannelConfigMap(ctx context.Context, client controllerClient.Client, configMapName, namespace string,
 ) (*ClusterNetwork, error) {
-	var podCIDR *string
+	var podCIDRs []string
 
 	if configMapName == "" {
 		podIPRange, err := findPodIPRange(ctx, client)
@@ -84,7 +84,7 @@ func extractCIDRsFromFlannelConfigMap(ctx context.Context, client controllerClie
 			return nil, err
 		}
 
-		podCIDR = &podIPRange
+		podCIDRs = []string{podIPRange}
 	} else {
 		// Look for the ConfigMap in the specified namespace
 		cm := &corev1.ConfigMap{}
@@ -101,14 +101,14 @@ func extractCIDRsFromFlannelConfigMap(ctx context.Context, client controllerClie
 			return nil, errors.WithMessagef(err, "error retrieving the flannel ConfigMap %q", configMapName)
 		}
 
-		podCIDR = extractPodCIDRFromNetConfigJSON(cm)
-		if podCIDR == nil {
+		podCIDRs = extractPodCIDRsFromNetConfigJSON(cm)
+		if len(podCIDRs) == 0 {
 			return nil, nil
 		}
 	}
 
 	clusterNetwork := &ClusterNetwork{
-		PodCIDRs: []string{*podCIDR},
+		PodCIDRs: podCIDRs,
 	}
 
 	var err error
@@ -130,19 +130,30 @@ func findFlannelConfigMapName(volumes []corev1.Volume) string {
 	return ""
 }
 
-func extractPodCIDRFromNetConfigJSON(cm *corev1.ConfigMap) *string {
+func extractPodCIDRsFromNetConfigJSON(cm *corev1.ConfigMap) []string {
 	netConfJSON := cm.Data["net-conf.json"]
 	if netConfJSON == "" {
 		return nil
 	}
+
 	var netConf struct {
-		Network string `json:"Network"`
+		Network     string `json:"Network"`
+		IPv6Network string `json:"IPv6Network"`
 		// All the other fields are ignored by Unmarshal
 	}
 
-	if err := json.Unmarshal([]byte(netConfJSON), &netConf); err == nil {
-		return &netConf.Network
+	if err := json.Unmarshal([]byte(netConfJSON), &netConf); err != nil {
+		return nil
 	}
 
-	return nil
+	// Network is empty on IPv6-only clusters and IPv6Network is only set on dual-stack or IPv6-only ones.
+	podCIDRs := make([]string, 0, 2)
+
+	for _, cidr := range []string{netConf.Network, netConf.IPv6Network} {
+		if cidr != "" {
+			podCIDRs = append(podCIDRs, cidr)
+		}
+	}
+
+	return podCIDRs
 }
