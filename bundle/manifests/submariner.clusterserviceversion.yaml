@@ -35,7 +35,7 @@ metadata:
             "globalnetEnabled": false,
             "namespace": "submariner-operator",
             "repository": "quay.io/submariner",
-            "version": "0.23.4"
+            "version": "0.23.5"
           }
         },
         {
@@ -69,15 +69,15 @@ metadata:
             "repository": "quay.io/submariner",
             "serviceCIDR": "192.168.66.0/24",
             "serviceDiscoveryEnabled": true,
-            "version": "0.23.4"
+            "version": "0.23.5"
           }
         }
       ]
     capabilities: Basic Install
     categories: Networking
     certified: "false"
-    containerImage: registry.redhat.io/rhacm2/submariner-rhel9-operator@sha256:3cbde2749a0e5cad485d04522caab4606a5e95b8a9df2c0c81f8da523d0df286
-    createdAt: "2026-09-30 01:54:51"
+    containerImage: registry.redhat.io/rhacm2/submariner-rhel9-operator@sha256:9c8ed1dedda61da7360450563579a39a2ed3a392d320900163710e64f0628f70
+    createdAt: "2026-12-01 23:09:07"
     description: Creates and manages Submariner deployments.
     features.operators.openshift.io/disconnected: "true"
     features.operators.openshift.io/fips-compliant: "true"
@@ -93,7 +93,7 @@ metadata:
     operators.operatorframework.io/project_layout: go.kubebuilder.io/v4
     repository: https://github.com/submariner-io/submariner-operator
     support: Submariner
-  name: submariner.v0.23.4
+  name: submariner.v0.23.5
   namespace: placeholder
 spec:
   apiservicedefinitions: {}
@@ -711,22 +711,22 @@ spec:
                 - name: OPERATOR_NAME
                   value: submariner-operator
                 - name: RELATED_IMAGE_submariner-operator
-                  value: registry.redhat.io/rhacm2/submariner-rhel9-operator@sha256:3cbde2749a0e5cad485d04522caab4606a5e95b8a9df2c0c81f8da523d0df286
+                  value: registry.redhat.io/rhacm2/submariner-rhel9-operator@sha256:9c8ed1dedda61da7360450563579a39a2ed3a392d320900163710e64f0628f70
                 - name: RELATED_IMAGE_submariner-gateway
-                  value: registry.redhat.io/rhacm2/submariner-gateway-rhel9@sha256:f7aabc3d8b2530662d0d3498d6b3c7adb36c11b484578572b646da8d1bcc670f
+                  value: registry.redhat.io/rhacm2/submariner-gateway-rhel9@sha256:bd33c5142d59ecc5d7b4a6f11dd532682a88d4ca8b63627249deef811a70e1d9
                 - name: RELATED_IMAGE_submariner-routeagent
-                  value: registry.redhat.io/rhacm2/submariner-route-agent-rhel9@sha256:062abd749f2a392b3593cea988adefbca426f5e1879afabfb4c3bc5d665a13f0
+                  value: registry.redhat.io/rhacm2/submariner-route-agent-rhel9@sha256:905b6114482ca2c5cd1ac87390a9646177e87bff5a94b1b9b2baa3b115b7a045
                 - name: RELATED_IMAGE_submariner-globalnet
-                  value: registry.redhat.io/rhacm2/submariner-globalnet-rhel9@sha256:0e86026eadd2736df340f6becb72336717d6313cbc239aedac08666336710f72
+                  value: registry.redhat.io/rhacm2/submariner-globalnet-rhel9@sha256:b3678ca67db00beaead169dc1cda517734c7d8862f071173a71a507f41bcdce4
                 - name: RELATED_IMAGE_submariner-lighthouse-agent
-                  value: registry.redhat.io/rhacm2/lighthouse-agent-rhel9@sha256:bc9c84a64c0743739e8833b829eab1365bf11618ded744bfef8aaae522b7d191
+                  value: registry.redhat.io/rhacm2/lighthouse-agent-rhel9@sha256:d4410874f70667b7053773fa59fd010b72f520f0492ae7320dc4148a27fad5ee
                 - name: RELATED_IMAGE_submariner-lighthouse-coredns
-                  value: registry.redhat.io/rhacm2/lighthouse-coredns-rhel9@sha256:b94cd7c278922a681d6154660a01d09423681a07d762c66002aa5588c801cde4
+                  value: registry.redhat.io/rhacm2/lighthouse-coredns-rhel9@sha256:27d27052f1013a6090a0ffbd40ed1e1652be3a476595000db6380a8cfadae1cd
                 - name: RELATED_IMAGE_submariner-nettest
-                  value: registry.redhat.io/rhacm2/nettest-rhel9@sha256:09323f677c2040eaf9a422d03533bdd920c4f61b0041eb765d247440771ecbed
+                  value: registry.redhat.io/rhacm2/nettest-rhel9@sha256:662bca31632ce0cac5e2c5f9d72b192e505c64403acc2bbd11e70036f796057b
                 - name: RELATED_IMAGE_submariner-metrics-proxy
-                  value: registry.redhat.io/rhacm2/nettest-rhel9@sha256:09323f677c2040eaf9a422d03533bdd920c4f61b0041eb765d247440771ecbed
-                image: registry.redhat.io/rhacm2/submariner-rhel9-operator@sha256:3cbde2749a0e5cad485d04522caab4606a5e95b8a9df2c0c81f8da523d0df286
+                  value: registry.redhat.io/rhacm2/nettest-rhel9@sha256:662bca31632ce0cac5e2c5f9d72b192e505c64403acc2bbd11e70036f796057b
+                image: registry.redhat.io/rhacm2/submariner-rhel9-operator@sha256:9c8ed1dedda61da7360450563579a39a2ed3a392d320900163710e64f0628f70
                 imagePullPolicy: Always
                 name: submariner-operator
                 resources:
@@ -879,21 +879,21 @@ spec:
   provider:
     name: submariner.io
   relatedImages:
-  - image: registry.redhat.io/rhacm2/submariner-rhel9-operator@sha256:3cbde2749a0e5cad485d04522caab4606a5e95b8a9df2c0c81f8da523d0df286
+  - image: registry.redhat.io/rhacm2/submariner-rhel9-operator@sha256:9c8ed1dedda61da7360450563579a39a2ed3a392d320900163710e64f0628f70
     name: submariner-operator
-  - image: registry.redhat.io/rhacm2/submariner-gateway-rhel9@sha256:f7aabc3d8b2530662d0d3498d6b3c7adb36c11b484578572b646da8d1bcc670f
+  - image: registry.redhat.io/rhacm2/submariner-gateway-rhel9@sha256:bd33c5142d59ecc5d7b4a6f11dd532682a88d4ca8b63627249deef811a70e1d9
     name: submariner-gateway
-  - image: registry.redhat.io/rhacm2/submariner-route-agent-rhel9@sha256:062abd749f2a392b3593cea988adefbca426f5e1879afabfb4c3bc5d665a13f0
+  - image: registry.redhat.io/rhacm2/submariner-route-agent-rhel9@sha256:905b6114482ca2c5cd1ac87390a9646177e87bff5a94b1b9b2baa3b115b7a045
     name: submariner-routeagent
-  - image: registry.redhat.io/rhacm2/submariner-globalnet-rhel9@sha256:0e86026eadd2736df340f6becb72336717d6313cbc239aedac08666336710f72
+  - image: registry.redhat.io/rhacm2/submariner-globalnet-rhel9@sha256:b3678ca67db00beaead169dc1cda517734c7d8862f071173a71a507f41bcdce4
     name: submariner-globalnet
-  - image: registry.redhat.io/rhacm2/lighthouse-agent-rhel9@sha256:bc9c84a64c0743739e8833b829eab1365bf11618ded744bfef8aaae522b7d191
+  - image: registry.redhat.io/rhacm2/lighthouse-agent-rhel9@sha256:d4410874f70667b7053773fa59fd010b72f520f0492ae7320dc4148a27fad5ee
     name: submariner-lighthouse-agent
-  - image: registry.redhat.io/rhacm2/lighthouse-coredns-rhel9@sha256:b94cd7c278922a681d6154660a01d09423681a07d762c66002aa5588c801cde4
+  - image: registry.redhat.io/rhacm2/lighthouse-coredns-rhel9@sha256:27d27052f1013a6090a0ffbd40ed1e1652be3a476595000db6380a8cfadae1cd
     name: submariner-lighthouse-coredns
-  - image: registry.redhat.io/rhacm2/nettest-rhel9@sha256:09323f677c2040eaf9a422d03533bdd920c4f61b0041eb765d247440771ecbed
+  - image: registry.redhat.io/rhacm2/nettest-rhel9@sha256:662bca31632ce0cac5e2c5f9d72b192e505c64403acc2bbd11e70036f796057b
     name: ""
   selector:
     matchLabels:
       control-plane: submariner-operator
-  version: 0.23.4
+  version: 0.23.5
