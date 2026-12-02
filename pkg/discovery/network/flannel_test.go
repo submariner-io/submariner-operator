@@ -64,6 +64,26 @@ var _ = Describe("Flannel Network", func() {
 		})
 	})
 
+	When("the flannel ConfigMap has an IPv6 network but IPv6 is disabled", func() {
+		It("should return only the IPv4 pod CIDR", func(ctx SpecContext) {
+			cm := flannelCfgMapWithNetConf(`{"Network": "` + testFlannelPodCIDR + `", "EnableIPv6": false, "IPv6Network": "` +
+				testFlannelIPv6PodCIDR + `"}`)
+
+			clusterNet := testDiscoverNetworkSuccess(ctx, &flannelDaemonSet, cm, newServiceCIDR(testServiceCIDR))
+			Expect(clusterNet.PodCIDRs).To(Equal([]string{testFlannelPodCIDR}))
+		})
+	})
+
+	When("the flannel ConfigMap has an IPv4 network but IPv4 is disabled", func() {
+		It("should not return the IPv4 pod CIDR", func(ctx SpecContext) {
+			cm := flannelCfgMapWithNetConf(`{"Network": "` + testFlannelPodCIDR + `", "EnableIPv4": false, ` +
+				`"EnableIPv6": true, "IPv6Network": "` + testFlannelIPv6PodCIDR + `"}`)
+
+			clusterNet := testDiscoverNetworkSuccess(ctx, &flannelDaemonSet, cm, newServiceCIDR(testServiceCIDR))
+			Expect(clusterNet.PodCIDRs).To(Equal([]string{testFlannelIPv6PodCIDR}))
+		})
+	})
+
 	When("the flannel DaemonSet does not exist", func() {
 		It("should return a ClusterNetwork with the generic plugin", func(ctx SpecContext) {
 			clusterNet := testDiscoverNetworkSuccess(ctx, newServiceCIDR(testServiceCIDR))
