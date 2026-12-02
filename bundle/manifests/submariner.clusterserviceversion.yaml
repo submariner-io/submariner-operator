@@ -77,7 +77,7 @@ metadata:
     categories: Networking
     certified: "false"
     containerImage: registry.redhat.io/rhacm2/submariner-rhel9-operator@sha256:9c8ed1dedda61da7360450563579a39a2ed3a392d320900163710e64f0628f70
-    createdAt: "2026-12-01 23:09:07"
+    createdAt: "2026-12-02 10:14:05"
     description: Creates and manages Submariner deployments.
     features.operators.openshift.io/disconnected: "true"
     features.operators.openshift.io/fips-compliant: "true"
@@ -723,9 +723,9 @@ spec:
                 - name: RELATED_IMAGE_submariner-lighthouse-coredns
                   value: registry.redhat.io/rhacm2/lighthouse-coredns-rhel9@sha256:27d27052f1013a6090a0ffbd40ed1e1652be3a476595000db6380a8cfadae1cd
                 - name: RELATED_IMAGE_submariner-nettest
-                  value: registry.redhat.io/rhacm2/nettest-rhel9@sha256:662bca31632ce0cac5e2c5f9d72b192e505c64403acc2bbd11e70036f796057b
+                  value: registry.redhat.io/rhacm2/nettest-rhel9@sha256:d9535dc15d12d7112cd09273aa7566efa4e7202b051b0dada69369543b857986
                 - name: RELATED_IMAGE_submariner-metrics-proxy
-                  value: registry.redhat.io/rhacm2/nettest-rhel9@sha256:662bca31632ce0cac5e2c5f9d72b192e505c64403acc2bbd11e70036f796057b
+                  value: registry.redhat.io/rhacm2/nettest-rhel9@sha256:d9535dc15d12d7112cd09273aa7566efa4e7202b051b0dada69369543b857986
                 image: registry.redhat.io/rhacm2/submariner-rhel9-operator@sha256:9c8ed1dedda61da7360450563579a39a2ed3a392d320900163710e64f0628f70
                 imagePullPolicy: Always
                 name: submariner-operator
@@ -891,7 +891,7 @@ spec:
     name: submariner-lighthouse-agent
   - image: registry.redhat.io/rhacm2/lighthouse-coredns-rhel9@sha256:27d27052f1013a6090a0ffbd40ed1e1652be3a476595000db6380a8cfadae1cd
     name: submariner-lighthouse-coredns
-  - image: registry.redhat.io/rhacm2/nettest-rhel9@sha256:662bca31632ce0cac5e2c5f9d72b192e505c64403acc2bbd11e70036f796057b
+  - image: registry.redhat.io/rhacm2/nettest-rhel9@sha256:d9535dc15d12d7112cd09273aa7566efa4e7202b051b0dada69369543b857986
     name: ""
   selector:
     matchLabels:

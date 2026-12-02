@@ -9,6 +9,6 @@ patches:
     namespace: placeholder
     version: v1alpha1
 commonAnnotations:
-  createdAt: "2026-12-01 23:09:07"
+  createdAt: "2026-12-02 10:14:05"
 resources:
 - ../../bundle/manifests/submariner.clusterserviceversion.yaml
