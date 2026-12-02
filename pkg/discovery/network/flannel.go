@@ -139,6 +139,8 @@ func extractPodCIDRsFromNetConfigJSON(cm *corev1.ConfigMap) []string {
 	var netConf struct {
 		Network     string `json:"Network"`
 		IPv6Network string `json:"IPv6Network"`
+		EnableIPv4  *bool  `json:"EnableIPv4"`
+		EnableIPv6  bool   `json:"EnableIPv6"`
 		// All the other fields are ignored by Unmarshal
 	}
 
@@ -146,13 +148,15 @@ func extractPodCIDRsFromNetConfigJSON(cm *corev1.ConfigMap) []string {
 		return nil
 	}
 
-	// Network is empty on IPv6-only clusters and IPv6Network is only set on dual-stack or IPv6-only ones.
+	// Flannel only uses Network when EnableIPv4 is true (the default) and IPv6Network when EnableIPv6 is true.
 	podCIDRs := make([]string, 0, 2)
 
-	for _, cidr := range []string{netConf.Network, netConf.IPv6Network} {
-		if cidr != "" {
-			podCIDRs = append(podCIDRs, cidr)
-		}
+	if (netConf.EnableIPv4 == nil || *netConf.EnableIPv4) && netConf.Network != "" {
+		podCIDRs = append(podCIDRs, netConf.Network)
+	}
+
+	if netConf.EnableIPv6 && netConf.IPv6Network != "" {
+		podCIDRs = append(podCIDRs, netConf.IPv6Network)
 	}
 
 	return podCIDRs
