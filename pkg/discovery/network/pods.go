@@ -37,23 +37,40 @@ func FindPodCommandParameter(ctx context.Context, client controllerClient.Client
 	}
 
 	for i := range pod.Spec.Containers {
-		for _, arg := range pod.Spec.Containers[i].Command {
-			if strings.HasPrefix(arg, parameter) {
-				return strings.SplitN(arg, "=", 2)[1], nil
-			} else if index := slices.IndexFunc(pod.Spec.Containers[i].Args, func(s string) bool {
-				return strings.HasPrefix(s, parameter)
-			}); index >= 0 {
-				return strings.SplitN(pod.Spec.Containers[i].Args[index], "=", 2)[1], nil
+		args := slices.Concat(pod.Spec.Containers[i].Command, pod.Spec.Containers[i].Args)
+
+		// For repeated flags the last occurrence wins, so keep scanning
+		// after a match instead of returning the first one.
+		value, found := "", false
+
+		for j, arg := range args {
+			// Handle the "--param value" form.
+			if arg == parameter {
+				// The next argument is the value unless it is another option.
+				if j+1 < len(args) && !strings.HasPrefix(args[j+1], "-") {
+					value, found = args[j+1], true
+				}
+
+				continue
+			}
+
+			if v, ok := strings.CutPrefix(arg, parameter+"="); ok {
+				value, found = v, true
+				continue
 			}
 
 			// Handling the case where the command is in the form of /bin/sh -c exec ....
 			if strings.Contains(arg, " ") {
 				for subArg := range strings.SplitSeq(arg, " ") {
-					if strings.HasPrefix(subArg, parameter) {
-						return strings.SplitN(subArg, "=", 2)[1], nil
+					if v, ok := strings.CutPrefix(subArg, parameter+"="); ok {
+						value, found = v, true
 					}
 				}
 			}
+		}
+
+		if found {
+			return value, nil
 		}
 	}
 

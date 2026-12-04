@@ -74,6 +74,12 @@ const (
 	testParameter1 = "--parameter1"
 	testValue1     = "value1"
 	testComponent3 = "test-component3"
+	testComponent4 = "test-component4"
+	testComponent5 = "test-component5"
+	testComponent6 = "test-component6"
+	testComponent7 = "test-component7"
+	testComponent8 = "test-component8"
+	testValue2     = "value2"
 )
 
 var _ = Describe("findPodCommandParameter", func() {
@@ -86,6 +92,12 @@ var _ = Describe("findPodCommandParameter", func() {
 				[]string{"component1", testParameter1 + "=" + testValue1}, nil),
 			fakePodWithName(testThirdPod, testComponent3,
 				[]string{"sh", "-c", "component1 " + testParameter1 + "=" + testValue1}, nil),
+			fakePodWithArg(testComponent4, nil, []string{testParameter1 + "=" + testValue1}),
+			fakePodWithName(testComponent5, testComponent5, []string{"component1", testParameter1, testValue1}, nil),
+			fakePodWithName(testComponent6, testComponent6, []string{"component1", testParameter1}, nil),
+			fakePodWithArg(testComponent7, nil, []string{testParameter1, "--v=2"}),
+			fakePodWithArg(testComponent8, []string{"component1", testParameter1 + "=" + testValue1},
+				[]string{testParameter1, testValue2}),
 		).Build()
 	})
 
@@ -118,6 +130,45 @@ var _ = Describe("findPodCommandParameter", func() {
 			param, err := network.FindPodCommandParameter(ctx, client, componentLabel(testComponent3), testParameter1)
 			Expect(err).ToNot(HaveOccurred())
 			Expect(param).To(Equal(testValue1))
+		})
+	})
+
+	When("A pod is found, and the parameter is only in the container args", func() {
+		It("Should return the parameter value", func(ctx SpecContext) {
+			param, err := network.FindPodCommandParameter(ctx, client, componentLabel(testComponent4), testParameter1)
+			Expect(err).ToNot(HaveOccurred())
+			Expect(param).To(Equal(testValue1))
+		})
+	})
+
+	When("A pod is found, and the parameter value is a separate argument", func() {
+		It("Should return the parameter value", func(ctx SpecContext) {
+			param, err := network.FindPodCommandParameter(ctx, client, componentLabel(testComponent5), testParameter1)
+			Expect(err).ToNot(HaveOccurred())
+			Expect(param).To(Equal(testValue1))
+		})
+	})
+
+	When("A pod is found, and the parameter has no value", func() {
+		It("Should return an empty string", func(ctx SpecContext) {
+			param, err := network.FindPodCommandParameter(ctx, client, componentLabel(testComponent6), testParameter1)
+			Expect(err).ToNot(HaveOccurred())
+			Expect(param).To(BeEmpty())
+		})
+	})
+	When("A pod is found, and the parameter is followed by another option", func() {
+		It("Should return an empty string", func(ctx SpecContext) {
+			param, err := network.FindPodCommandParameter(ctx, client, componentLabel(testComponent7), testParameter1)
+			Expect(err).ToNot(HaveOccurred())
+			Expect(param).To(BeEmpty())
+		})
+	})
+
+	When("A pod is found, and the parameter is repeated in the command and args", func() {
+		It("Should return the last value", func(ctx SpecContext) {
+			param, err := network.FindPodCommandParameter(ctx, client, componentLabel(testComponent8), testParameter1)
+			Expect(err).ToNot(HaveOccurred())
+			Expect(param).To(Equal(testValue2))
 		})
 	})
 })
