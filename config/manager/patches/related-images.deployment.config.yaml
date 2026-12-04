@@ -8,17 +8,17 @@
   path: /spec/template/spec/containers/0/env/-
   value:
     name: RELATED_IMAGE_submariner-gateway
-    value: registry.redhat.io/rhacm2/submariner-gateway-rhel9@sha256:bd33c5142d59ecc5d7b4a6f11dd532682a88d4ca8b63627249deef811a70e1d9
+    value: registry.redhat.io/rhacm2/submariner-gateway-rhel9@sha256:5c8e41082c976fde34144dbaad3f521110dfbbe92f41fb4bacb275a8cea2c115
 - op: add
   path: /spec/template/spec/containers/0/env/-
   value:
     name: RELATED_IMAGE_submariner-routeagent
-    value: registry.redhat.io/rhacm2/submariner-route-agent-rhel9@sha256:905b6114482ca2c5cd1ac87390a9646177e87bff5a94b1b9b2baa3b115b7a045
+    value: registry.redhat.io/rhacm2/submariner-route-agent-rhel9@sha256:4f07dfc30681c122097552df0a0404fc73395d54338af95d4cf60d5568946e6e
 - op: add
   path: /spec/template/spec/containers/0/env/-
   value:
     name: RELATED_IMAGE_submariner-globalnet
-    value: registry.redhat.io/rhacm2/submariner-globalnet-rhel9@sha256:b3678ca67db00beaead169dc1cda517734c7d8862f071173a71a507f41bcdce4
+    value: registry.redhat.io/rhacm2/submariner-globalnet-rhel9@sha256:d347273b85feceb8fb70fedd617f460ac4e3f6548f79b3e878e65ed28e779e49
 - op: add
   path: /spec/template/spec/containers/0/env/-
   value:
