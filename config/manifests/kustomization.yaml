@@ -9,6 +9,6 @@ resources:
 images:
 - name: controller
   newName: quay.io/submariner/submariner-operator
-  newTag: 0.24.1
+  newTag: release-0.24-a2870133f4be
 - name: repo
   newName: quay.io/submariner
