@@ -5,10 +5,10 @@ patches:
   target:
     group: operators.coreos.com
     kind: ClusterServiceVersion
-    name: submariner.v0.24.1
+    name: submariner.v0.24.3
     namespace: placeholder
     version: v1alpha1
 commonAnnotations:
-  createdAt: "2026-08-31 18:22:04"
+  createdAt: "2026-12-06 08:10:33"
 resources:
 - ../../bundle/manifests/submariner.clusterserviceversion.yaml
