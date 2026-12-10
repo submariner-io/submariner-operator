@@ -39,42 +39,46 @@ func FindPodCommandParameter(ctx context.Context, client controllerClient.Client
 	for i := range pod.Spec.Containers {
 		args := slices.Concat(pod.Spec.Containers[i].Command, pod.Spec.Containers[i].Args)
 
-		// For repeated flags the last occurrence wins, so keep scanning
-		// after a match instead of returning the first one.
-		value, found := "", false
-
-		for j, arg := range args {
-			// Handle the "--param value" form.
-			if arg == parameter {
-				// The next argument is the value unless it is another option.
-				if j+1 < len(args) && !strings.HasPrefix(args[j+1], "-") {
-					value, found = args[j+1], true
-				}
-
-				continue
-			}
-
-			if v, ok := strings.CutPrefix(arg, parameter+"="); ok {
-				value, found = v, true
-				continue
-			}
-
-			// Handling the case where the command is in the form of /bin/sh -c exec ....
-			if strings.Contains(arg, " ") {
-				for subArg := range strings.SplitSeq(arg, " ") {
-					if v, ok := strings.CutPrefix(subArg, parameter+"="); ok {
-						value, found = v, true
-					}
-				}
-			}
-		}
-
+		value, found := lastParameterValue(args, parameter)
 		if found {
 			return value, nil
 		}
 	}
 
 	return "", nil
+}
+
+// lastParameterValue returns the value of the last occurrence of parameter in args, in either the
+// "--param=value" or the "--param value" form. Arguments containing spaces, such as the script in
+// "/bin/sh -c exec ...", are split into words and scanned the same way.
+func lastParameterValue(args []string, parameter string) (string, bool) {
+	// For repeated flags the last occurrence wins, so keep scanning
+	// after a match instead of returning the first one.
+	value, found := "", false
+
+	for i, arg := range args {
+		if arg == parameter {
+			// The next argument is the value unless it is another option.
+			if i+1 < len(args) && !strings.HasPrefix(args[i+1], "-") {
+				value, found = args[i+1], true
+			}
+
+			continue
+		}
+
+		if v, ok := strings.CutPrefix(arg, parameter+"="); ok {
+			value, found = v, true
+			continue
+		}
+
+		if strings.Contains(arg, " ") {
+			if v, ok := lastParameterValue(strings.Fields(arg), parameter); ok {
+				value, found = v, true
+			}
+		}
+	}
+
+	return value, found
 }
 
 //nolint:nilnil // Intentional as the purpose is to find.

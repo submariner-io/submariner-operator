@@ -79,6 +79,7 @@ const (
 	testComponent6 = "test-component6"
 	testComponent7 = "test-component7"
 	testComponent8 = "test-component8"
+	testComponent9 = "test-component9"
 	testValue2     = "value2"
 )
 
@@ -98,6 +99,8 @@ var _ = Describe("findPodCommandParameter", func() {
 			fakePodWithArg(testComponent7, nil, []string{testParameter1, "--v=2"}),
 			fakePodWithArg(testComponent8, []string{"component1", testParameter1 + "=" + testValue1},
 				[]string{testParameter1, testValue2}),
+			fakePodWithName(testComponent9, testComponent9,
+				[]string{"sh", "-c", "component1 " + testParameter1 + "=" + testValue1 + " " + testParameter1 + " " + testValue2}, nil),
 		).Build()
 	})
 
@@ -167,6 +170,14 @@ var _ = Describe("findPodCommandParameter", func() {
 	When("A pod is found, and the parameter is repeated in the command and args", func() {
 		It("Should return the last value", func(ctx SpecContext) {
 			param, err := network.FindPodCommandParameter(ctx, client, componentLabel(testComponent8), testParameter1)
+			Expect(err).ToNot(HaveOccurred())
+			Expect(param).To(Equal(testValue2))
+		})
+	})
+
+	When("A pod is found, and the parameter value is a separate word in a shell command", func() {
+		It("Should return the last value", func(ctx SpecContext) {
+			param, err := network.FindPodCommandParameter(ctx, client, componentLabel(testComponent9), testParameter1)
 			Expect(err).ToNot(HaveOccurred())
 			Expect(param).To(Equal(testValue2))
 		})
