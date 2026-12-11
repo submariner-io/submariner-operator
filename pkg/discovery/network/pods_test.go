@@ -71,16 +71,17 @@ var _ = Describe("findPod", func() {
 })
 
 const (
-	testParameter1 = "--parameter1"
-	testValue1     = "value1"
-	testComponent3 = "test-component3"
-	testComponent4 = "test-component4"
-	testComponent5 = "test-component5"
-	testComponent6 = "test-component6"
-	testComponent7 = "test-component7"
-	testComponent8 = "test-component8"
-	testComponent9 = "test-component9"
-	testValue2     = "value2"
+	testParameter1  = "--parameter1"
+	testValue1      = "value1"
+	testComponent3  = "test-component3"
+	testComponent4  = "test-component4"
+	testComponent5  = "test-component5"
+	testComponent6  = "test-component6"
+	testComponent7  = "test-component7"
+	testComponent8  = "test-component8"
+	testComponent9  = "test-component9"
+	testComponent10 = "test-component10"
+	testValue2      = "value2"
 )
 
 var _ = Describe("findPodCommandParameter", func() {
@@ -101,6 +102,8 @@ var _ = Describe("findPodCommandParameter", func() {
 				[]string{testParameter1, testValue2}),
 			fakePodWithName(testComponent9, testComponent9,
 				[]string{"sh", "-c", "component1 " + testParameter1 + "=" + testValue1 + " " + testParameter1 + " " + testValue2}, nil),
+			fakePodWithName(testComponent10, testComponent10,
+				[]string{"sh", "-c", "exec component1 " + testParameter1 + " \\\n  " + testValue2}, nil),
 		).Build()
 	})
 
@@ -178,6 +181,14 @@ var _ = Describe("findPodCommandParameter", func() {
 	When("A pod is found, and the parameter value is a separate word in a shell command", func() {
 		It("Should return the last value", func(ctx SpecContext) {
 			param, err := network.FindPodCommandParameter(ctx, client, componentLabel(testComponent9), testParameter1)
+			Expect(err).ToNot(HaveOccurred())
+			Expect(param).To(Equal(testValue2))
+		})
+	})
+
+	When("A pod is found, and a shell line continuation separates the parameter and its value", func() {
+		It("Should return the value", func(ctx SpecContext) {
+			param, err := network.FindPodCommandParameter(ctx, client, componentLabel(testComponent10), testParameter1)
 			Expect(err).ToNot(HaveOccurred())
 			Expect(param).To(Equal(testValue2))
 		})
