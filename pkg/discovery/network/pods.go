@@ -71,8 +71,11 @@ func lastParameterValue(args []string, parameter string) (string, bool) {
 			continue
 		}
 
-		if strings.Contains(arg, " ") {
-			if v, ok := lastParameterValue(strings.Fields(arg), parameter); ok {
+		if strings.ContainsAny(arg, " \t\n") {
+			// Drop shell line continuations first, so a backslash-newline between
+			// the parameter and its value isn't taken as the value.
+			script := strings.ReplaceAll(arg, "\\\n", " ")
+			if v, ok := lastParameterValue(strings.Fields(script), parameter); ok {
 				value, found = v, true
 			}
 		}
