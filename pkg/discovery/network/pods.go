@@ -37,27 +37,51 @@ func FindPodCommandParameter(ctx context.Context, client controllerClient.Client
 	}
 
 	for i := range pod.Spec.Containers {
-		for _, arg := range pod.Spec.Containers[i].Command {
-			if strings.HasPrefix(arg, parameter) {
-				return strings.SplitN(arg, "=", 2)[1], nil
-			} else if index := slices.IndexFunc(pod.Spec.Containers[i].Args, func(s string) bool {
-				return strings.HasPrefix(s, parameter)
-			}); index >= 0 {
-				return strings.SplitN(pod.Spec.Containers[i].Args[index], "=", 2)[1], nil
-			}
+		args := slices.Concat(pod.Spec.Containers[i].Command, pod.Spec.Containers[i].Args)
 
-			// Handling the case where the command is in the form of /bin/sh -c exec ....
-			if strings.Contains(arg, " ") {
-				for subArg := range strings.SplitSeq(arg, " ") {
-					if strings.HasPrefix(subArg, parameter) {
-						return strings.SplitN(subArg, "=", 2)[1], nil
-					}
-				}
-			}
+		value, found := lastParameterValue(args, parameter)
+		if found {
+			return value, nil
 		}
 	}
 
 	return "", nil
+}
+
+// lastParameterValue returns the value of the last occurrence of parameter in args, in either the
+// "--param=value" or the "--param value" form. Arguments containing spaces, such as the script in
+// "/bin/sh -c exec ...", are split into words and scanned the same way.
+func lastParameterValue(args []string, parameter string) (string, bool) {
+	// For repeated flags the last occurrence wins, so keep scanning
+	// after a match instead of returning the first one.
+	value, found := "", false
+
+	for i, arg := range args {
+		if arg == parameter {
+			// The next argument is the value unless it is another option.
+			if i+1 < len(args) && !strings.HasPrefix(args[i+1], "-") {
+				value, found = args[i+1], true
+			}
+
+			continue
+		}
+
+		if v, ok := strings.CutPrefix(arg, parameter+"="); ok {
+			value, found = v, true
+			continue
+		}
+
+		if strings.ContainsAny(arg, " \t\n") {
+			// Drop shell line continuations first, so a backslash-newline between
+			// the parameter and its value isn't taken as the value.
+			script := strings.ReplaceAll(arg, "\\\n", " ")
+			if v, ok := lastParameterValue(strings.Fields(script), parameter); ok {
+				value, found = v, true
+			}
+		}
+	}
+
+	return value, found
 }
 
 //nolint:nilnil // Intentional as the purpose is to find.

@@ -48,8 +48,8 @@ func fakePod(component string, command []string, env []v1.EnvVar) *v1.Pod {
 	return fakePodWithName(component, component, command, env)
 }
 
-func fakePodWithArg(component string, command, args []string, env ...v1.EnvVar) *v1.Pod {
-	pod := fakePodWithName(component, component, command, env)
+func fakePodWithArg(component string, command, args []string) *v1.Pod {
+	pod := fakePodWithName(component, component, command, nil)
 	pod.Spec.Containers[0].Args = args
 
 	return pod
