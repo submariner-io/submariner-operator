@@ -76,7 +76,7 @@ func discoverFlannelNetwork(ctx context.Context, client controllerClient.Client)
 //nolint:nilnil // Intentional as the purpose is to discover.
 func extractCIDRsFromFlannelConfigMap(ctx context.Context, client controllerClient.Client, configMapName, namespace string,
 ) (*ClusterNetwork, error) {
-	var podCIDR *string
+	var podCIDRs []string
 
 	if configMapName == "" {
 		podIPRange, err := findPodIPRange(ctx, client)
@@ -84,7 +84,7 @@ func extractCIDRsFromFlannelConfigMap(ctx context.Context, client controllerClie
 			return nil, err
 		}
 
-		podCIDR = &podIPRange
+		podCIDRs = []string{podIPRange}
 	} else {
 		// Look for the ConfigMap in the specified namespace
 		cm := &corev1.ConfigMap{}
@@ -101,14 +101,14 @@ func extractCIDRsFromFlannelConfigMap(ctx context.Context, client controllerClie
 			return nil, errors.WithMessagef(err, "error retrieving the flannel ConfigMap %q", configMapName)
 		}
 
-		podCIDR = extractPodCIDRFromNetConfigJSON(cm)
-		if podCIDR == nil {
+		podCIDRs = extractPodCIDRsFromNetConfigJSON(cm)
+		if len(podCIDRs) == 0 {
 			return nil, nil
 		}
 	}
 
 	clusterNetwork := &ClusterNetwork{
-		PodCIDRs: []string{*podCIDR},
+		PodCIDRs: podCIDRs,
 	}
 
 	var err error
@@ -130,19 +130,34 @@ func findFlannelConfigMapName(volumes []corev1.Volume) string {
 	return ""
 }
 
-func extractPodCIDRFromNetConfigJSON(cm *corev1.ConfigMap) *string {
+func extractPodCIDRsFromNetConfigJSON(cm *corev1.ConfigMap) []string {
 	netConfJSON := cm.Data["net-conf.json"]
 	if netConfJSON == "" {
 		return nil
 	}
+
 	var netConf struct {
-		Network string `json:"Network"`
+		Network     string `json:"Network"`
+		IPv6Network string `json:"IPv6Network"`
+		EnableIPv4  *bool  `json:"EnableIPv4"`
+		EnableIPv6  bool   `json:"EnableIPv6"`
 		// All the other fields are ignored by Unmarshal
 	}
 
-	if err := json.Unmarshal([]byte(netConfJSON), &netConf); err == nil {
-		return &netConf.Network
+	if err := json.Unmarshal([]byte(netConfJSON), &netConf); err != nil {
+		return nil
 	}
 
-	return nil
+	// Flannel only uses Network when EnableIPv4 is true (the default) and IPv6Network when EnableIPv6 is true.
+	podCIDRs := make([]string, 0, 2)
+
+	if (netConf.EnableIPv4 == nil || *netConf.EnableIPv4) && netConf.Network != "" {
+		podCIDRs = append(podCIDRs, netConf.Network)
+	}
+
+	if netConf.EnableIPv6 && netConf.IPv6Network != "" {
+		podCIDRs = append(podCIDRs, netConf.IPv6Network)
+	}
+
+	return podCIDRs
 }
