@@ -35,7 +35,7 @@ metadata:
             "globalnetEnabled": false,
             "namespace": "submariner-operator",
             "repository": "quay.io/submariner",
-            "version": "devel-2dfa30f99cc3"
+            "version": "release-0.26-a6e6977a88e1"
           }
         },
         {
@@ -69,15 +69,15 @@ metadata:
             "repository": "quay.io/submariner",
             "serviceCIDR": "192.168.66.0/24",
             "serviceDiscoveryEnabled": true,
-            "version": "devel-2dfa30f99cc3"
+            "version": "release-0.26-a6e6977a88e1"
           }
         }
       ]
     capabilities: Basic Install
     categories: Networking
     certified: "false"
-    containerImage: quay.io/submariner/submariner-operator:devel-2dfa30f99cc3
-    createdAt: "2026-10-19 16:27:19"
+    containerImage: quay.io/submariner/submariner-operator:release-0.26-a6e6977a88e1
+    createdAt: "2026-12-16 08:17:50"
     description: Creates and manages Submariner deployments.
     operatorframework.io/suggested-namespace: submariner-operator
     operators.operatorframework.io/builder: operator-sdk-v1.42.3
@@ -709,18 +709,18 @@ spec:
                 - name: OPERATOR_NAME
                   value: submariner-operator
                 - name: RELATED_IMAGE_submariner-operator
-                  value: quay.io/submariner/submariner-operator:devel-2dfa30f99cc3
+                  value: quay.io/submariner/submariner-operator:release-0.26-a6e6977a88e1
                 - name: RELATED_IMAGE_submariner-gateway
-                  value: quay.io/submariner/submariner-gateway:devel-2dfa30f99cc3
+                  value: quay.io/submariner/submariner-gateway:release-0.26-a6e6977a88e1
                 - name: RELATED_IMAGE_submariner-route-agent
-                  value: quay.io/submariner/submariner-route-agent:devel-2dfa30f99cc3
+                  value: quay.io/submariner/submariner-route-agent:release-0.26-a6e6977a88e1
                 - name: RELATED_IMAGE_submariner-globalnet
-                  value: quay.io/submariner/submariner-globalnet:devel-2dfa30f99cc3
+                  value: quay.io/submariner/submariner-globalnet:release-0.26-a6e6977a88e1
                 - name: RELATED_IMAGE_lighthouse-agent
-                  value: quay.io/submariner/lighthouse-agent:devel-2dfa30f99cc3
+                  value: quay.io/submariner/lighthouse-agent:release-0.26-a6e6977a88e1
                 - name: RELATED_IMAGE_lighthouse-coredns
-                  value: quay.io/submariner/lighthouse-coredns:devel-2dfa30f99cc3
-                image: quay.io/submariner/submariner-operator:devel-2dfa30f99cc3
+                  value: quay.io/submariner/lighthouse-coredns:release-0.26-a6e6977a88e1
+                image: quay.io/submariner/submariner-operator:release-0.26-a6e6977a88e1
                 imagePullPolicy: Always
                 name: submariner-operator
                 resources:
@@ -873,17 +873,17 @@ spec:
   provider:
     name: submariner.io
   relatedImages:
-  - image: quay.io/submariner/submariner-operator:devel-2dfa30f99cc3
+  - image: quay.io/submariner/submariner-operator:release-0.26-a6e6977a88e1
     name: submariner-operator
-  - image: quay.io/submariner/submariner-gateway:devel-2dfa30f99cc3
+  - image: quay.io/submariner/submariner-gateway:release-0.26-a6e6977a88e1
     name: submariner-gateway
-  - image: quay.io/submariner/submariner-route-agent:devel-2dfa30f99cc3
+  - image: quay.io/submariner/submariner-route-agent:release-0.26-a6e6977a88e1
     name: submariner-route-agent
-  - image: quay.io/submariner/submariner-globalnet:devel-2dfa30f99cc3
+  - image: quay.io/submariner/submariner-globalnet:release-0.26-a6e6977a88e1
     name: submariner-globalnet
-  - image: quay.io/submariner/lighthouse-agent:devel-2dfa30f99cc3
+  - image: quay.io/submariner/lighthouse-agent:release-0.26-a6e6977a88e1
     name: lighthouse-agent
-  - image: quay.io/submariner/lighthouse-coredns:devel-2dfa30f99cc3
+  - image: quay.io/submariner/lighthouse-coredns:release-0.26-a6e6977a88e1
     name: lighthouse-coredns
   selector:
     matchLabels:
