@@ -496,7 +496,7 @@ func (r *Reconciler) updateDNSConfig(ctx context.Context, cr *submarinerv1alpha1
 
 		listErr := r.GeneralClient.List(ctx, configMaps, controllerClient.InNamespace(DefaultCoreDNSNamespace))
 		if listErr != nil {
-			return errors.Wrapf(err, "error listing ConfigMaps in %q", DefaultCoreDNSNamespace)
+			return errors.Wrapf(listErr, "error listing ConfigMaps in %q", DefaultCoreDNSNamespace)
 		}
 
 		suffix := "-" + CoreDNSName
