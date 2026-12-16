@@ -37,7 +37,7 @@ func updateDaemonSetStatus(ctx context.Context, clnt client.Reader, daemonSet *a
 			status = &v1alpha1.DaemonSetStatusWrapper{}
 		}
 
-		status.Status = &daemonSet.Status
+		status.Status = v1alpha1.DaemonSetStatusFrom(&daemonSet.Status)
 		if status.LastResourceVersion != daemonSet.ObjectMeta.ResourceVersion {
 			// The daemonset has changed, check its containers
 			mismatchedContainerImages, nonReadyContainerStates, err := checkDaemonSetContainers(ctx, clnt, daemonSet, namespace)
