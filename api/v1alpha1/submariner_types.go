@@ -362,9 +362,107 @@ type LoadBalancerStatusWrapper struct {
 
 type DaemonSetStatusWrapper struct {
 	LastResourceVersion       string                   `json:"lastResourceVersion,omitempty"`
-	Status                    *appsv1.DaemonSetStatus  `json:"status,omitempty"`
+	Status                    *DaemonSetStatus         `json:"status,omitempty"`
 	NonReadyContainerStates   *[]corev1.ContainerState `json:"nonReadyContainerStates,omitempty"`
 	MismatchedContainerImages bool                     `json:"mismatchedContainerImages"`
+}
+
+// This block is deliberately separated from the doc comment below by a blank line so that
+// controller-gen does not copy it into the CRD's description field.
+//
+// appsv1.DaemonSetCondition marks Type and Status as "+optional" even though their JSON tags have
+// no "omitempty", while appsv1.DaemonSetStatus.Conditions declares "+listMapKey=type". controller-gen
+// therefore emits x-kubernetes-list-map-keys: [type] with no matching "required" entry, and the API
+// server rejects the resulting CRD:
+//
+//	CustomResourceDefinition "submariners.submariner.io" is invalid:
+//	...conditions.items.properties[type].default: Required value: this property is in
+//	x-kubernetes-list-map-keys, so it must have a default or be a required property
+//
+// Mirroring the type locally without "+optional" on Type and Status makes controller-gen emit
+// "required: [status, type]", which satisfies the API server.
+
+// DaemonSetCondition mirrors appsv1.DaemonSetCondition, with Type and Status required.
+type DaemonSetCondition struct {
+	// Type of DaemonSet condition.
+	Type appsv1.DaemonSetConditionType `json:"type"`
+	// Status of the condition, one of True, False, Unknown.
+	Status corev1.ConditionStatus `json:"status"`
+	// Last time the condition transitioned from one status to another.
+	// +optional
+	LastTransitionTime metav1.Time `json:"lastTransitionTime,omitempty"`
+	// The reason for the condition's last transition.
+	// +optional
+	Reason string `json:"reason,omitempty"`
+	// A human readable message indicating details about the transition.
+	// +optional
+	Message string `json:"message,omitempty"`
+}
+
+// DaemonSetStatus mirrors appsv1.DaemonSetStatus, differing only in using the local
+// DaemonSetCondition for Conditions. See DaemonSetCondition for why.
+type DaemonSetStatus struct {
+	// The number of nodes that are running at least 1 daemon pod and are supposed to run the daemon pod.
+	CurrentNumberScheduled int32 `json:"currentNumberScheduled"`
+	// The number of nodes that are running the daemon pod, but are not supposed to run the daemon pod.
+	NumberMisscheduled int32 `json:"numberMisscheduled"`
+	// The total number of nodes that should be running the daemon pod.
+	DesiredNumberScheduled int32 `json:"desiredNumberScheduled"`
+	// The number of nodes that should be running the daemon pod and have one or more running and ready.
+	NumberReady int32 `json:"numberReady"`
+	// The most recent generation observed by the daemon set controller.
+	// +optional
+	ObservedGeneration int64 `json:"observedGeneration,omitempty"`
+	// The total number of nodes that are running updated daemon pod.
+	// +optional
+	UpdatedNumberScheduled int32 `json:"updatedNumberScheduled,omitempty"`
+	// The number of nodes that should be running the daemon pod and have one or more running and available.
+	// +optional
+	NumberAvailable int32 `json:"numberAvailable,omitempty"`
+	// The number of nodes that should be running the daemon pod and have none available.
+	// +optional
+	NumberUnavailable int32 `json:"numberUnavailable,omitempty"`
+	// Count of hash collisions for the DaemonSet.
+	// +optional
+	CollisionCount *int32 `json:"collisionCount,omitempty"`
+	// Represents the latest available observations of a DaemonSet's current state.
+	// +optional
+	// +patchMergeKey=type
+	// +patchStrategy=merge
+	// +listType=map
+	// +listMapKey=type
+	Conditions []DaemonSetCondition `json:"conditions,omitempty" patchMergeKey:"type" patchStrategy:"merge"`
+}
+
+// DaemonSetStatusFrom converts an appsv1.DaemonSetStatus into the local equivalent.
+func DaemonSetStatusFrom(from *appsv1.DaemonSetStatus) *DaemonSetStatus {
+	if from == nil {
+		return nil
+	}
+
+	to := &DaemonSetStatus{
+		CurrentNumberScheduled: from.CurrentNumberScheduled,
+		NumberMisscheduled:     from.NumberMisscheduled,
+		DesiredNumberScheduled: from.DesiredNumberScheduled,
+		NumberReady:            from.NumberReady,
+		ObservedGeneration:     from.ObservedGeneration,
+		UpdatedNumberScheduled: from.UpdatedNumberScheduled,
+		NumberAvailable:        from.NumberAvailable,
+		NumberUnavailable:      from.NumberUnavailable,
+		CollisionCount:         from.CollisionCount,
+	}
+
+	for i := range from.Conditions {
+		to.Conditions = append(to.Conditions, DaemonSetCondition{
+			Type:               from.Conditions[i].Type,
+			Status:             from.Conditions[i].Status,
+			LastTransitionTime: from.Conditions[i].LastTransitionTime,
+			Reason:             from.Conditions[i].Reason,
+			Message:            from.Conditions[i].Message,
+		})
+	}
+
+	return to
 }
 
 type DeploymentInfo struct {
