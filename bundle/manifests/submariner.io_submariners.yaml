@@ -392,22 +392,20 @@ spec:
                       type: object
                     type: array
                   status:
-                    description: DaemonSetStatus represents the current status of
-                      a daemon set.
+                    description: |-
+                      DaemonSetStatus mirrors appsv1.DaemonSetStatus, differing only in using the local
+                      DaemonSetCondition for Conditions. See DaemonSetCondition for why.
                     properties:
                       collisionCount:
-                        description: |-
-                          Count of hash collisions for the DaemonSet. The DaemonSet controller
-                          uses this field as a collision avoidance mechanism when it needs to
-                          create the name for the newest ControllerRevision.
+                        description: Count of hash collisions for the DaemonSet.
                         format: int32
                         type: integer
                       conditions:
                         description: Represents the latest available observations
                           of a DaemonSet's current state.
                         items:
-                          description: DaemonSetCondition describes the state of a
-                            DaemonSet at a certain point.
+                          description: DaemonSetCondition mirrors appsv1.DaemonSetCondition,
+                            with Type and Status required.
                           properties:
                             lastTransitionTime:
                               description: Last time the condition transitioned from
@@ -428,50 +426,42 @@ spec:
                             type:
                               description: Type of DaemonSet condition.
                               type: string
+                          required:
+                          - status
+                          - type
                           type: object
                         type: array
                         x-kubernetes-list-map-keys:
                         - type
                         x-kubernetes-list-type: map
                       currentNumberScheduled:
-                        description: |-
-                          The number of nodes that are running at least 1
-                          daemon pod and are supposed to run the daemon pod.
-                          More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+                        description: The number of nodes that are running at least
+                          1 daemon pod and are supposed to run the daemon pod.
                         format: int32
                         type: integer
                       desiredNumberScheduled:
-                        description: |-
-                          The total number of nodes that should be running the daemon
-                          pod (including nodes correctly running the daemon pod).
-                          More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+                        description: The total number of nodes that should be running
+                          the daemon pod.
                         format: int32
                         type: integer
                       numberAvailable:
-                        description: |-
-                          The number of nodes that should be running the
-                          daemon pod and have one or more of the daemon pod running and
-                          available (ready for at least spec.minReadySeconds)
+                        description: The number of nodes that should be running the
+                          daemon pod and have one or more running and available.
                         format: int32
                         type: integer
                       numberMisscheduled:
-                        description: |-
-                          The number of nodes that are running the daemon pod, but are
-                          not supposed to run the daemon pod.
-                          More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+                        description: The number of nodes that are running the daemon
+                          pod, but are not supposed to run the daemon pod.
                         format: int32
                         type: integer
                       numberReady:
-                        description: |-
-                          numberReady is the number of nodes that should be running the daemon pod and have one
-                          or more of the daemon pod running with a Ready Condition.
+                        description: The number of nodes that should be running the
+                          daemon pod and have one or more running and ready.
                         format: int32
                         type: integer
                       numberUnavailable:
-                        description: |-
-                          The number of nodes that should be running the
-                          daemon pod and have none of the daemon pod running and available
-                          (ready for at least spec.minReadySeconds)
+                        description: The number of nodes that should be running the
+                          daemon pod and have none available.
                         format: int32
                         type: integer
                       observedGeneration:
@@ -481,7 +471,7 @@ spec:
                         type: integer
                       updatedNumberScheduled:
                         description: The total number of nodes that are running updated
-                          daemon pod
+                          daemon pod.
                         format: int32
                         type: integer
                     required:
@@ -734,22 +724,20 @@ spec:
                       type: object
                     type: array
                   status:
-                    description: DaemonSetStatus represents the current status of
-                      a daemon set.
+                    description: |-
+                      DaemonSetStatus mirrors appsv1.DaemonSetStatus, differing only in using the local
+                      DaemonSetCondition for Conditions. See DaemonSetCondition for why.
                     properties:
                       collisionCount:
-                        description: |-
-                          Count of hash collisions for the DaemonSet. The DaemonSet controller
-                          uses this field as a collision avoidance mechanism when it needs to
-                          create the name for the newest ControllerRevision.
+                        description: Count of hash collisions for the DaemonSet.
                         format: int32
                         type: integer
                       conditions:
                         description: Represents the latest available observations
                           of a DaemonSet's current state.
                         items:
-                          description: DaemonSetCondition describes the state of a
-                            DaemonSet at a certain point.
+                          description: DaemonSetCondition mirrors appsv1.DaemonSetCondition,
+                            with Type and Status required.
                           properties:
                             lastTransitionTime:
                               description: Last time the condition transitioned from
@@ -770,50 +758,42 @@ spec:
                             type:
                               description: Type of DaemonSet condition.
                               type: string
+                          required:
+                          - status
+                          - type
                           type: object
                         type: array
                         x-kubernetes-list-map-keys:
                         - type
                         x-kubernetes-list-type: map
                       currentNumberScheduled:
-                        description: |-
-                          The number of nodes that are running at least 1
-                          daemon pod and are supposed to run the daemon pod.
-                          More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+                        description: The number of nodes that are running at least
+                          1 daemon pod and are supposed to run the daemon pod.
                         format: int32
                         type: integer
                       desiredNumberScheduled:
-                        description: |-
-                          The total number of nodes that should be running the daemon
-                          pod (including nodes correctly running the daemon pod).
-                          More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+                        description: The total number of nodes that should be running
+                          the daemon pod.
                         format: int32
                         type: integer
                       numberAvailable:
-                        description: |-
-                          The number of nodes that should be running the
-                          daemon pod and have one or more of the daemon pod running and
-                          available (ready for at least spec.minReadySeconds)
+                        description: The number of nodes that should be running the
+                          daemon pod and have one or more running and available.
                         format: int32
                         type: integer
                       numberMisscheduled:
-                        description: |-
-                          The number of nodes that are running the daemon pod, but are
-                          not supposed to run the daemon pod.
-                          More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+                        description: The number of nodes that are running the daemon
+                          pod, but are not supposed to run the daemon pod.
                         format: int32
                         type: integer
                       numberReady:
-                        description: |-
-                          numberReady is the number of nodes that should be running the daemon pod and have one
-                          or more of the daemon pod running with a Ready Condition.
+                        description: The number of nodes that should be running the
+                          daemon pod and have one or more running and ready.
                         format: int32
                         type: integer
                       numberUnavailable:
-                        description: |-
-                          The number of nodes that should be running the
-                          daemon pod and have none of the daemon pod running and available
-                          (ready for at least spec.minReadySeconds)
+                        description: The number of nodes that should be running the
+                          daemon pod and have none available.
                         format: int32
                         type: integer
                       observedGeneration:
@@ -823,7 +803,7 @@ spec:
                         type: integer
                       updatedNumberScheduled:
                         description: The total number of nodes that are running updated
-                          daemon pod
+                          daemon pod.
                         format: int32
                         type: integer
                     required:
@@ -992,22 +972,20 @@ spec:
                       type: object
                     type: array
                   status:
-                    description: DaemonSetStatus represents the current status of
-                      a daemon set.
+                    description: |-
+                      DaemonSetStatus mirrors appsv1.DaemonSetStatus, differing only in using the local
+                      DaemonSetCondition for Conditions. See DaemonSetCondition for why.
                     properties:
                       collisionCount:
-                        description: |-
-                          Count of hash collisions for the DaemonSet. The DaemonSet controller
-                          uses this field as a collision avoidance mechanism when it needs to
-                          create the name for the newest ControllerRevision.
+                        description: Count of hash collisions for the DaemonSet.
                         format: int32
                         type: integer
                       conditions:
                         description: Represents the latest available observations
                           of a DaemonSet's current state.
                         items:
-                          description: DaemonSetCondition describes the state of a
-                            DaemonSet at a certain point.
+                          description: DaemonSetCondition mirrors appsv1.DaemonSetCondition,
+                            with Type and Status required.
                           properties:
                             lastTransitionTime:
                               description: Last time the condition transitioned from
@@ -1028,50 +1006,42 @@ spec:
                             type:
                               description: Type of DaemonSet condition.
                               type: string
+                          required:
+                          - status
+                          - type
                           type: object
                         type: array
                         x-kubernetes-list-map-keys:
                         - type
                         x-kubernetes-list-type: map
                       currentNumberScheduled:
-                        description: |-
-                          The number of nodes that are running at least 1
-                          daemon pod and are supposed to run the daemon pod.
-                          More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+                        description: The number of nodes that are running at least
+                          1 daemon pod and are supposed to run the daemon pod.
                         format: int32
                         type: integer
                       desiredNumberScheduled:
-                        description: |-
-                          The total number of nodes that should be running the daemon
-                          pod (including nodes correctly running the daemon pod).
-                          More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+                        description: The total number of nodes that should be running
+                          the daemon pod.
                         format: int32
                         type: integer
                       numberAvailable:
-                        description: |-
-                          The number of nodes that should be running the
-                          daemon pod and have one or more of the daemon pod running and
-                          available (ready for at least spec.minReadySeconds)
+                        description: The number of nodes that should be running the
+                          daemon pod and have one or more running and available.
                         format: int32
                         type: integer
                       numberMisscheduled:
-                        description: |-
-                          The number of nodes that are running the daemon pod, but are
-                          not supposed to run the daemon pod.
-                          More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
+                        description: The number of nodes that are running the daemon
+                          pod, but are not supposed to run the daemon pod.
                         format: int32
                         type: integer
                       numberReady:
-                        description: |-
-                          numberReady is the number of nodes that should be running the daemon pod and have one
-                          or more of the daemon pod running with a Ready Condition.
+                        description: The number of nodes that should be running the
+                          daemon pod and have one or more running and ready.
                         format: int32
                         type: integer
                       numberUnavailable:
-                        description: |-
-                          The number of nodes that should be running the
-                          daemon pod and have none of the daemon pod running and available
-                          (ready for at least spec.minReadySeconds)
+                        description: The number of nodes that should be running the
+                          daemon pod and have none available.
                         format: int32
                         type: integer
                       observedGeneration:
@@ -1081,7 +1051,7 @@ spec:
                         type: integer
                       updatedNumberScheduled:
                         description: The total number of nodes that are running updated
-                          daemon pod
+                          daemon pod.
                         format: int32
                         type: integer
                     required:
