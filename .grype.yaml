@@ -50,3 +50,8 @@ ignore:
     package:
       name: github.com/docker/distribution
       location: /tools/go.mod
+  # No fix available for github.com/docker/docker.
+  - vulnerability: GHSA-7cfq-22r6-qp73
+    fix-state: not-fixed
+    package:
+      name: github.com/docker/docker
