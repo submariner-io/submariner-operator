@@ -51,7 +51,14 @@ ignore:
       name: github.com/docker/distribution
       location: /tools/go.mod
   # No fix available for github.com/docker/docker.
+  - vulnerability: GHSA-6m9p-4h64-m6vh
+    fix-state: not-fixed
+    package:
+      name: github.com/docker/docker
+      location: /tools/go.mod
+  # No fix available for github.com/docker/docker.
   - vulnerability: GHSA-7cfq-22r6-qp73
     fix-state: not-fixed
     package:
       name: github.com/docker/docker
+      location: /tools/go.mod
