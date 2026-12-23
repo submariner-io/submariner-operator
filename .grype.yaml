@@ -10,6 +10,18 @@ ignore:
     package:
       name: golang.org/x/crypto
 
+  # Same advisory as above, under the standalone module path. x/crypto v0.60.0
+  # dropped the openpgp subpackage, so it now resolves to the explicitly
+  # deprecated golang.org/x/crypto/openpgp module, which has no fixed release.
+  # Reached only by tooling: operator-sdk -> helm/v3 pkg/provenance.
+  # Grype reports no fix state for this advisory, so no auto-expiring
+  # fix-state qualifier can be used; the entry is permanent, as the
+  # deprecated module will never publish a fix.
+  - vulnerability: GO-2026-5932
+    package:
+      name: golang.org/x/crypto/openpgp
+      location: /tools/go.mod
+
   # No fix available in containerd v1.7.x line. Fix requires v2.x (breaking change).
   - vulnerability: GO-2026-5064
     package:
