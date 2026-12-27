@@ -19,7 +19,9 @@ limitations under the License.
 package servicediscovery_test
 
 import (
+	"context"
 	"encoding/base64"
+	"errors"
 	"strings"
 
 	. "github.com/onsi/ginkgo/v2"
@@ -32,6 +34,7 @@ import (
 	opnames "github.com/submariner-io/submariner-operator/pkg/names"
 	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"sigs.k8s.io/controller-runtime/pkg/client"
 )
 
 var _ = Describe("Service discovery controller", func() {
@@ -211,6 +214,33 @@ func testReconciliation() {
 
 			Expect(getCorefileData(t.assertConfigMap(ctx, nonStandardName,
 				servicediscovery.DefaultCoreDNSNamespace))).To(Equal(coreDNSCorefileData(clusterIP)))
+		})
+	})
+
+	When("the coredns ConfigMap doesn't exist and listing the ConfigMaps fails", func() {
+		listErr := errors.New("mock ConfigMap list error")
+
+		BeforeEach(func() {
+			t.InitScopedClientObjs = append(t.InitScopedClientObjs, newDNSService(clusterIP))
+
+			t.InterceptorFuncs.List = func(ctx context.Context, c client.WithWatch, list client.ObjectList,
+				opts ...client.ListOption,
+			) error {
+				if _, ok := list.(*corev1.ConfigMapList); ok {
+					return listErr
+				}
+
+				return c.List(ctx, list, opts...)
+			}
+
+			DeferCleanup(func() {
+				t.InterceptorFuncs.List = nil
+			})
+		})
+
+		It("should return the list error", func(ctx SpecContext) {
+			_, err := t.DoReconcile(ctx)
+			Expect(err).To(MatchError(listErr))
 		})
 	})
 
