@@ -76,7 +76,7 @@ metadata:
     capabilities: Basic Install
     categories: Networking
     certified: "false"
-    containerImage: registry.redhat.io/rhacm2/submariner-rhel9-operator@sha256:9c8ed1dedda61da7360450563579a39a2ed3a392d320900163710e64f0628f70
+    containerImage: image-registry.openshift-image-registry.svc:5000/rhacm2/submariner-rhel9-operator:latest
     createdAt: "2026-12-02 12:15:31"
     description: Creates and manages Submariner deployments.
     features.operators.openshift.io/disconnected: "true"
@@ -711,22 +711,22 @@ spec:
                 - name: OPERATOR_NAME
                   value: submariner-operator
                 - name: RELATED_IMAGE_submariner-operator
-                  value: registry.redhat.io/rhacm2/submariner-rhel9-operator@sha256:9c8ed1dedda61da7360450563579a39a2ed3a392d320900163710e64f0628f70
+                  value: image-registry.openshift-image-registry.svc:5000/rhacm2/submariner-rhel9-operator:latest
                 - name: RELATED_IMAGE_submariner-gateway
-                  value: registry.redhat.io/rhacm2/submariner-gateway-rhel9@sha256:5c8e41082c976fde34144dbaad3f521110dfbbe92f41fb4bacb275a8cea2c115
+                  value: image-registry.openshift-image-registry.svc:5000/rhacm2/submariner-gateway-rhel9:latest
                 - name: RELATED_IMAGE_submariner-routeagent
-                  value: registry.redhat.io/rhacm2/submariner-route-agent-rhel9@sha256:4f07dfc30681c122097552df0a0404fc73395d54338af95d4cf60d5568946e6e
+                  value: image-registry.openshift-image-registry.svc:5000/rhacm2/submariner-route-agent-rhel9:latest
                 - name: RELATED_IMAGE_submariner-globalnet
-                  value: registry.redhat.io/rhacm2/submariner-globalnet-rhel9@sha256:d347273b85feceb8fb70fedd617f460ac4e3f6548f79b3e878e65ed28e779e49
+                  value: image-registry.openshift-image-registry.svc:5000/rhacm2/submariner-globalnet-rhel9:latest
                 - name: RELATED_IMAGE_submariner-lighthouse-agent
-                  value: registry.redhat.io/rhacm2/lighthouse-agent-rhel9@sha256:d4410874f70667b7053773fa59fd010b72f520f0492ae7320dc4148a27fad5ee
+                  value: image-registry.openshift-image-registry.svc:5000/rhacm2/lighthouse-agent-rhel9:latest
                 - name: RELATED_IMAGE_submariner-lighthouse-coredns
-                  value: registry.redhat.io/rhacm2/lighthouse-coredns-rhel9@sha256:27d27052f1013a6090a0ffbd40ed1e1652be3a476595000db6380a8cfadae1cd
+                  value: image-registry.openshift-image-registry.svc:5000/rhacm2/lighthouse-coredns-rhel9:latest
                 - name: RELATED_IMAGE_submariner-nettest
-                  value: registry.redhat.io/rhacm2/nettest-rhel9@sha256:662bca31632ce0cac5e2c5f9d72b192e505c64403acc2bbd11e70036f796057b
+                  value: image-registry.openshift-image-registry.svc:5000/rhacm2/nettest-rhel9:latest
                 - name: RELATED_IMAGE_submariner-metrics-proxy
-                  value: registry.redhat.io/rhacm2/nettest-rhel9@sha256:662bca31632ce0cac5e2c5f9d72b192e505c64403acc2bbd11e70036f796057b
-                image: registry.redhat.io/rhacm2/submariner-rhel9-operator@sha256:9c8ed1dedda61da7360450563579a39a2ed3a392d320900163710e64f0628f70
+                  value: image-registry.openshift-image-registry.svc:5000/rhacm2/nettest-rhel9:latest
+                image: image-registry.openshift-image-registry.svc:5000/rhacm2/submariner-rhel9-operator:latest
                 imagePullPolicy: Always
                 name: submariner-operator
                 resources:
@@ -879,19 +879,19 @@ spec:
   provider:
     name: submariner.io
   relatedImages:
-  - image: registry.redhat.io/rhacm2/submariner-rhel9-operator@sha256:9c8ed1dedda61da7360450563579a39a2ed3a392d320900163710e64f0628f70
+  - image: image-registry.openshift-image-registry.svc:5000/rhacm2/submariner-rhel9-operator:latest
     name: submariner-operator
-  - image: registry.redhat.io/rhacm2/submariner-gateway-rhel9@sha256:5c8e41082c976fde34144dbaad3f521110dfbbe92f41fb4bacb275a8cea2c115
+  - image: image-registry.openshift-image-registry.svc:5000/rhacm2/submariner-gateway-rhel9:latest
     name: submariner-gateway
-  - image: registry.redhat.io/rhacm2/submariner-route-agent-rhel9@sha256:4f07dfc30681c122097552df0a0404fc73395d54338af95d4cf60d5568946e6e
+  - image: image-registry.openshift-image-registry.svc:5000/rhacm2/submariner-route-agent-rhel9:latest
     name: submariner-routeagent
-  - image: registry.redhat.io/rhacm2/submariner-globalnet-rhel9@sha256:d347273b85feceb8fb70fedd617f460ac4e3f6548f79b3e878e65ed28e779e49
+  - image: image-registry.openshift-image-registry.svc:5000/rhacm2/submariner-globalnet-rhel9:latest
     name: submariner-globalnet
-  - image: registry.redhat.io/rhacm2/lighthouse-agent-rhel9@sha256:d4410874f70667b7053773fa59fd010b72f520f0492ae7320dc4148a27fad5ee
+  - image: image-registry.openshift-image-registry.svc:5000/rhacm2/lighthouse-agent-rhel9:latest
     name: submariner-lighthouse-agent
-  - image: registry.redhat.io/rhacm2/lighthouse-coredns-rhel9@sha256:27d27052f1013a6090a0ffbd40ed1e1652be3a476595000db6380a8cfadae1cd
+  - image: image-registry.openshift-image-registry.svc:5000/rhacm2/lighthouse-coredns-rhel9:latest
     name: submariner-lighthouse-coredns
-  - image: registry.redhat.io/rhacm2/nettest-rhel9@sha256:662bca31632ce0cac5e2c5f9d72b192e505c64403acc2bbd11e70036f796057b
+  - image: image-registry.openshift-image-registry.svc:5000/rhacm2/nettest-rhel9:latest
     name: ""
   selector:
     matchLabels:

@@ -1,0 +1,32 @@
+kind: ImageStream
+apiVersion: image.openshift.io/v1
+spec:
+  tags:
+  - name: submariner-rhel9-operator
+    from:
+      kind: DockerImage
+      name: image-registry.openshift-image-registry.svc:5000/rhacm2/submariner-rhel9-operator:latest
+  - name: submariner-gateway-rhel9
+    from:
+      kind: DockerImage
+      name: image-registry.openshift-image-registry.svc:5000/rhacm2/submariner-gateway-rhel9:latest
+  - name: submariner-route-agent-rhel9
+    from:
+      kind: DockerImage
+      name: image-registry.openshift-image-registry.svc:5000/rhacm2/submariner-route-agent-rhel9:latest
+  - name: submariner-globalnet-rhel9
+    from:
+      kind: DockerImage
+      name: image-registry.openshift-image-registry.svc:5000/rhacm2/submariner-globalnet-rhel9:latest
+  - name: lighthouse-agent-rhel9
+    from:
+      kind: DockerImage
+      name: image-registry.openshift-image-registry.svc:5000/rhacm2/lighthouse-agent-rhel9:latest
+  - name: lighthouse-coredns-rhel9
+    from:
+      kind: DockerImage
+      name: image-registry.openshift-image-registry.svc:5000/rhacm2/lighthouse-coredns-rhel9:latest
+  - name: nettest-rhel9
+    from:
+      kind: DockerImage
+      name: image-registry.openshift-image-registry.svc:5000/rhacm2/nettest-rhel9:latest

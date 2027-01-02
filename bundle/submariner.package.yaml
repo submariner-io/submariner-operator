@@ -1,0 +1,5 @@
+packageName: submariner
+defaultChannel: stable-0.23
+channels:
+- name: stable-0.23
+  currentCSV: submariner.v0.23.5
